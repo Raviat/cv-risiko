@@ -208,13 +208,15 @@ function compute() {
       </ul>`;
   }
 
-  const ldlLine = p.ldlMmol == null
-    ? 'LDL nicht angebbar (TG sehr hoch oder Werte fehlen).'
-    : `LDL ${n1(p.ldlMmol)} mmol/L (${n1(p.ldlMgdl, 0)} mg/dL)${p.ldlSource && p.ldlSource !== 'gemessen' ? ', geschätzt nach ' + p.ldlSource : ''}`;
-
-  const gap = p.ldlMmol != null
-    ? `Aktuell ${n1(p.ldlMmol)} vs. Ziel &lt; ${n1(targets.ldlMmol, 1)} mmol/L (${targets.ldlMgdl} mg/dL).`
-    : '';
+  const ldlOver = p.ldlMmol != null && p.ldlMmol >= targets.ldlMmol;
+  const nonOver = p.nonHdlMmol != null && p.nonHdlMmol >= targets.nonHdlMmol;
+  const apoOver = p.apoB != null && targets.apoB != null && p.apoB >= targets.apoB;
+  const ldlIst = p.ldlMmol == null
+    ? '–'
+    : `${n1(p.ldlMmol)} mmol/L (${n1(p.ldlMgdl, 0)} mg/dL)`;
+  const nonIst = p.nonHdlMmol == null ? '–' : `${n1(p.nonHdlMmol)} mmol/L`;
+  const apoIst = p.apoB == null ? '–' : `${n1(p.apoB, 0)} mg/dL`;
+  const ldlSrc = p.ldlSource && p.ldlSource !== 'gemessen' ? ` <span class="muted">(${p.ldlSource})</span>` : '';
 
   box.innerHTML = `
     <div class="disclaimer"><strong>Kein Therapieauftrag.</strong> Zahlen und Vorschläge sind eine Arbeitsgrundlage für das Arztgespräch, keine Diagnose und keine Verordnung.</div>
@@ -222,16 +224,28 @@ function compute() {
       ${card('ESC-Risikostufe', `<div class="big">${LEVEL_DE[esc.level]}</div>${badge}`)}
       ${card('SCORE2 / SCORE2-OP', s2html)}
       ${card('PREVENT (AHA)', prevHtml)}
-      ${card('Lipidziel (ESC)', `<div class="big">&lt; ${n1(targets.ldlMmol, 1)}</div>
-        <div>mmol/L LDL-C (${targets.ldlMgdl} mg/dL)</div>
-        <p>${targets.note}</p>
-        <ul class="clean">
-          <li>Non-HDL &lt; ${n1(targets.nonHdlMmol, 1)} mmol/L (${targets.nonHdlMgdl} mg/dL)</li>
-          ${targets.apoB ? `<li>ApoB &lt; ${targets.apoB} mg/dL</li>` : ''}
-          <li>${ldlLine}</li>
-          ${p.nonHdlMmol != null ? `<li>Non-HDL aktuell ${n1(p.nonHdlMmol)} mmol/L</li>` : ''}
-          <li>${gap}</li>
-        </ul>`)}
+      ${card('Lipidziel (ESC)', `
+        <table class="si">
+          <thead><tr><th></th><th>Soll</th><th>Ist</th></tr></thead>
+          <tbody>
+            <tr>
+              <th>LDL-C</th>
+              <td>&lt; ${n1(targets.ldlMmol, 1)} mmol/L<br>${targets.ldlMgdl} mg/dL</td>
+              <td class="${p.ldlMmol == null ? '' : (ldlOver ? 'ist-over' : 'ist-ok')}">${ldlIst}${ldlSrc}</td>
+            </tr>
+            <tr>
+              <th>Non-HDL</th>
+              <td>&lt; ${n1(targets.nonHdlMmol, 1)} mmol/L<br>${targets.nonHdlMgdl} mg/dL</td>
+              <td class="${p.nonHdlMmol == null ? '' : (nonOver ? 'ist-over' : 'ist-ok')}">${nonIst}</td>
+            </tr>
+            ${targets.apoB || p.apoB != null ? `<tr>
+              <th>ApoB</th>
+              <td>${targets.apoB ? '&lt; ' + targets.apoB + ' mg/dL' : '–'}</td>
+              <td class="${p.apoB == null || !targets.apoB ? '' : (apoOver ? 'ist-over' : 'ist-ok')}">${apoIst}</td>
+            </tr>` : ''}
+          </tbody>
+        </table>
+        <p class="muted">${targets.note}</p>`)}
     </div>
     <section class="card" style="margin-top:10px">
       <h2>Warum diese Stufe</h2>
