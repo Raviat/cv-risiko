@@ -39,7 +39,7 @@ Erwartet Exit 0. SCORE2 Table 4 und SCORE2-OP Table 3 exakt auf 1 Dezimale; PREV
 
 ## Veröffentlichen
 
-Privates GitHub-Repo, kein Hosting. Zum Teilen: GitHub Pages nur nach ausdrücklicher Umstellung auf public (dann Disclaimer sichtbar lassen).
+Repo öffentlich. GitHub Pages liefert `upload/` unter https://raviat.github.io/cv-risiko/ (Workflow `.github/workflows/pages.yml`, Quelle `main`). Disclaimer in `index.html` bleibt sichtbar.
 
 ## Typische Fehler
 

@@ -10,6 +10,10 @@ Statischer Browser-Rechner (kein Server, keine Konten) für:
 
 **Kein Medizinprodukt, keine Therapie.** Alles bleibt lokal im Browser (`localStorage`).
 
+## Öffnen
+
+https://raviat.github.io/cv-risiko/
+
 ## Nutzen
 
 ```bash
@@ -38,4 +42,5 @@ Oder `upload/index.html` über einen lokalen HTTP-Server öffnen (Module brauche
 
 ## Änderungsprotokoll
 
+- GitHub Pages für `upload/` (öffentlicher Aufruf-Link).
 - `initial` – Erste Version: SCORE2/OP, PREVENT, ESC-Ziele, Arztgespräch-Vorschlag, Referenztests.
