@@ -42,6 +42,8 @@ Oder `upload/index.html` über einen lokalen HTTP-Server öffnen (Module brauche
 
 ## Änderungsprotokoll
 
+- Formular minimalistisch: Abschnitte zum Einklappen, Menü ⋯, Ergebnis kompakt mit Einklapp-Blöcken.
+- Einheit pro Feld: antippen = umrechnen, falsche Einheit wird erkannt, Gegenwert unter dem Feld.
 - Ergebnis-Disclaimer entfernt; Rechen-Button färbt sich beim Drücken.
 - Lipidkarte als Soll/Ist (LDL, Non-HDL, ApoB).
 - Blutdruck optional: ohne SBP keine SCORE2/PREVENT, Klinik und Lipidziele bleiben.

@@ -36,4 +36,16 @@ for (const p of walk(join(root, DIR, 'js'))) {
 }
 
 if (!existsSync(up('css/app.css'))) fail('css/app.css fehlt');
+
+// DOM-Abgleich: jede in app.js per $('id') angesprochene ID existiert in index.html,
+// jeder Einheiten-Button zeigt auf ein Feld mit data-kind.
+const app = readFileSync(up('js/app.js'), 'utf8');
+const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+for (const m of app.matchAll(/\$\('([A-Za-z0-9_-]+)'\)/g)) {
+  if (!ids.has(m[1])) fail(`app.js nutzt #${m[1]}, fehlt in index.html`);
+}
+for (const m of html.matchAll(/data-for="([^"]+)"/g)) {
+  const re = new RegExp(`id="${m[1]}"[^>]*data-kind="`);
+  if (!re.test(html)) fail(`Einheiten-Button für #${m[1]} ohne Feld mit data-kind`);
+}
 if (!process.exitCode) console.log(`OK: index.html + ${walk(join(root, DIR, 'js')).length} JS-Dateien syntaktisch gültig`);

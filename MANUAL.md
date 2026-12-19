@@ -10,20 +10,23 @@ Zuletzt aktualisiert: 2026-12-19
 | `upload/css/app.css` | Layout, Print |
 | `upload/js/score2.js` | SCORE2 / SCORE2-OP |
 | `upload/js/prevent.js` + `prevent-coeffs.js` | AHA PREVENT |
-| `upload/js/lipids.js` | Einheiten, Friedewald, Sampson |
+| `upload/js/lipids.js` | Lipid-Faktoren, Friedewald, Sampson |
+| `upload/js/units.js` | Einheit pro Feld: Umrechnung, Plausibilitätsbereiche, Erkennung |
 | `upload/js/ckd-epi.js` | CKD-EPI creatinine 2021 |
 | `upload/js/recommend.js` | ESC-Stufe, Ziele, Tipps, Medikation |
 | `upload/js/app.js` | Formular → Rechnung → HTML |
 | `tests/test-engines.mjs` | Lancet/Circulation-Referenzbeispiele |
-| `scripts/check.mjs` | HTML/JS-Syntax |
+| `tests/test-units.mjs` | Umrechnungen und Einheiten-Erkennung |
+| `scripts/check.mjs` | HTML/JS-Syntax, DOM-IDs aus app.js existieren |
 | `scripts/dev.mjs` | statischer Server, Port 5174 |
 
 ## Abläufe
 
-1. Werte eintragen (mmol/L Standard). Systolischer Blutdruck ist optional: ohne ihn entfallen SCORE2 und PREVENT, Klinik und Lipidziele bleiben. LDL darf leer bleiben, dann Sampson (sonst Friedewald).
-2. eGFR direkt oder aus Kreatinin (CKD-EPI 2021, ohne Race).
-3. „Einschätzung berechnen“. Speichert nach `localStorage` Key `cv-risiko-v1`. Lipidkarte zeigt Soll/Ist (LDL, Non-HDL, ApoB). Der gelbe Hinweis steht nur oben im Formular.
-4. „Beispiel“ lädt den SCORE2-Fall: 50 J., Mann, Raucher, 140 mmHg, TC 6.3, HDL 1.4, Region Moderate → 8,1 %.
+1. Formular in Abschnitten zum Einklappen; offen sind nur Person und Lipide. Pflicht: Alter, Gesamtcholesterin, HDL. Systolischer Blutdruck optional: ohne ihn entfallen SCORE2 und PREVENT, Klinik und Lipidziele bleiben. LDL darf leer bleiben, dann Sampson (sonst Friedewald).
+2. Jedes Laborfeld hat eine eigene Einheit. Antippen der Einheit rechnet den Wert um (Basiswert bleibt exakt, keine Rundungsdrift). Passt eine Zahl nur zur anderen Einheit (z. B. Cholesterin 210 in mmol/L), stellt das Feld beim Verlassen selbst um. Unter dem Feld steht der Wert in der anderen Einheit. Komma und Punkt gehen beide.
+3. eGFR direkt oder aus Kreatinin (CKD-EPI 2021, ohne Race).
+4. „Einschätzung berechnen“. Speichert nach `localStorage` Key `cv-risiko-v2` (Werte, Einheiten, offene Abschnitte; v1 wird beim ersten Laden übernommen). Lipidkarte zeigt Soll/Ist in der eingegebenen Einheit. Medikation, Lebensstil, Risk-Enhancer und Quellen sind eingeklappt.
+5. Menü ⋯ oben rechts: Beispiel, Drucken (klappt alles auf), Formular leeren. „Beispiel“ lädt den SCORE2-Fall: 50 J., Mann, Raucher, 140 mmHg, TC 6.3, HDL 1.4, Region Moderate → 8,1 %.
 
 ## Konfiguration
 
