@@ -76,6 +76,14 @@ button.primary {
   font-size: 1.05rem;
   font-weight: 700;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.08s ease, color 0.08s ease;
+}
+button.primary:hover { background: #4ecdc0; }
+button.primary:active,
+button.primary.is-pressed {
+  background: var(--accent2);
+  color: #1a1406;
 }
 button.ghost {
   background: transparent;

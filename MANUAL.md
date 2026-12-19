@@ -22,7 +22,7 @@ Zuletzt aktualisiert: 2026-12-19
 
 1. Werte eintragen (mmol/L Standard). Systolischer Blutdruck ist optional: ohne ihn entfallen SCORE2 und PREVENT, Klinik und Lipidziele bleiben. LDL darf leer bleiben, dann Sampson (sonst Friedewald).
 2. eGFR direkt oder aus Kreatinin (CKD-EPI 2021, ohne Race).
-3. „Einschätzung berechnen“. Speichert nach `localStorage` Key `cv-risiko-v1`. Lipidkarte zeigt Soll/Ist (LDL, Non-HDL, ApoB).
+3. „Einschätzung berechnen“. Speichert nach `localStorage` Key `cv-risiko-v1`. Lipidkarte zeigt Soll/Ist (LDL, Non-HDL, ApoB). Der gelbe Hinweis steht nur oben im Formular.
 4. „Beispiel“ lädt den SCORE2-Fall: 50 J., Mann, Raucher, 140 mmHg, TC 6.3, HDL 1.4, Region Moderate → 8,1 %.
 
 ## Konfiguration

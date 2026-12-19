@@ -42,6 +42,7 @@ Oder `upload/index.html` über einen lokalen HTTP-Server öffnen (Module brauche
 
 ## Änderungsprotokoll
 
+- Ergebnis-Disclaimer entfernt; Rechen-Button färbt sich beim Drücken.
 - Lipidkarte als Soll/Ist (LDL, Non-HDL, ApoB).
 - Blutdruck optional: ohne SBP keine SCORE2/PREVENT, Klinik und Lipidziele bleiben.
 - GitHub Pages für `upload/` (öffentlicher Aufruf-Link).

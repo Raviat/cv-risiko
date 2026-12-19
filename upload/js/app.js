@@ -219,7 +219,6 @@ function compute() {
   const ldlSrc = p.ldlSource && p.ldlSource !== 'gemessen' ? ` <span class="muted">(${p.ldlSource})</span>` : '';
 
   box.innerHTML = `
-    <div class="disclaimer"><strong>Kein Therapieauftrag.</strong> Zahlen und Vorschläge sind eine Arbeitsgrundlage für das Arztgespräch, keine Diagnose und keine Verordnung.</div>
     <div class="cards">
       ${card('ESC-Risikostufe', `<div class="big">${LEVEL_DE[esc.level]}</div>${badge}`)}
       ${card('SCORE2 / SCORE2-OP', s2html)}
@@ -332,7 +331,16 @@ function example() {
 
 document.addEventListener('DOMContentLoaded', () => {
   load();
-  $('go').addEventListener('click', compute);
+  const go = $('go');
+  go.addEventListener('click', compute);
+  const pressOn = () => go.classList.add('is-pressed');
+  const pressOff = () => go.classList.remove('is-pressed');
+  go.addEventListener('pointerdown', pressOn);
+  go.addEventListener('touchstart', pressOn, { passive: true });
+  window.addEventListener('pointerup', pressOff);
+  window.addEventListener('pointercancel', pressOff);
+  window.addEventListener('touchend', pressOff);
+  window.addEventListener('touchcancel', pressOff);
   $('example').addEventListener('click', example);
   $('print').addEventListener('click', () => window.print());
   $('reset').addEventListener('click', () => {
