@@ -1,0 +1,139 @@
+:root {
+  --bg: #0f1419;
+  --bg2: #171e26;
+  --card: #1c2530;
+  --line: #2c3a4a;
+  --text: #e8eef4;
+  --muted: #9aacbe;
+  --accent: #3db8a8;
+  --accent2: #f0b429;
+  --danger: #e05a5a;
+  --high: #e07a3d;
+  --ok: #5ecf8a;
+  --radius: 14px;
+  --font: "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.45 var(--font); }
+body { max-width: 760px; margin: 0 auto; padding: 0 12px 80px; }
+header.app {
+  padding: 20px 4px 8px;
+}
+header.app h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
+header.app p { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
+.disclaimer {
+  background: #3a2e12;
+  border: 1px solid #8a6a20;
+  color: #f5e6b8;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  margin: 12px 0;
+}
+fieldset {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: var(--radius);
+  margin: 12px 0;
+  padding: 12px 12px 16px;
+}
+legend {
+  padding: 0 8px;
+  color: var(--accent);
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid .span2 { grid-column: 1 / -1; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; color: var(--muted); }
+input, select {
+  background: var(--bg2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 1rem;
+}
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 0.92rem;
+}
+.row-units {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  margin: 8px 0; color: var(--muted); font-size: 0.85rem;
+}
+button.primary {
+  width: 100%;
+  background: var(--accent);
+  color: #06221e;
+  border: 0;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.actions { display: flex; gap: 8px; margin: 10px 0 4px; flex-wrap: wrap; }
+#result { margin-top: 18px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.card h2 { margin: 0 0 6px; font-size: 0.82rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.big { font-size: 1.8rem; font-weight: 750; letter-spacing: -0.03em; }
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-top: 6px;
+}
+.b-niedrig { background: #1e3d2c; color: var(--ok); }
+.b-maessig { background: #3d3420; color: var(--accent2); }
+.b-hoch { background: #3d2618; color: var(--high); }
+.b-sehr_hoch { background: #3d1818; color: var(--danger); }
+ul.clean { margin: 8px 0 0; padding-left: 18px; }
+ul.clean li { margin: 4px 0; }
+.tip, .med, .enh {
+  background: var(--bg2);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  border: 1px solid var(--line);
+}
+.tip h3, .med h3, .enh h3 { margin: 0 0 4px; font-size: 0.95rem; }
+.tip p, .med p, .enh p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.sources { font-size: 0.8rem; color: var(--muted); }
+.sources a { color: var(--accent); }
+.sticky {
+  position: sticky; bottom: 0;
+  background: linear-gradient(transparent, var(--bg) 30%);
+  padding: 16px 0 12px;
+}
+.err { color: var(--danger); font-size: 0.9rem; }
+@media (max-width: 560px) {
+  .grid, .cards { grid-template-columns: 1fr; }
+}
+@media print {
+  body { background: #fff; color: #111; max-width: none; }
+  fieldset, .actions, .sticky, header .noprint { display: none; }
+  .card, .disclaimer, .tip, .med, .enh { border-color: #ccc; background: #fff; color: #111; }
+  .disclaimer { color: #111; }
+  a { color: #111; }
+}

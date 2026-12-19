@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SCORE2, PREVENT und ESC-Lipidziele – Arbeitsgrundlage für das Arztgespräch, keine Therapie.">
+  <title>CV-Risiko – Cholesterin und Herz-Kreislauf</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="app">
+    <h1>CV-Risiko</h1>
+    <p>Cholesterin- und Herz-Kreislauf-Rechner nach ESC/EAS 2019/2025 und AHA PREVENT 2024. Für Deutschland (SCORE2-Region mäßig).</p>
+  </header>
+
+  <div class="disclaimer">
+    <strong>Kein Medizinprodukt, keine Therapieempfehlung.</strong>
+    Das Tool berechnet publizierte Scores und fasst Leitlinien zusammen. Diagnose, Medikamente und Dosis entscheidet ausschließlich die behandelnde Ärztin / der behandelnde Arzt.
+  </div>
+
+  <div class="row-units">
+    <label class="check" style="flex-direction:row">Cholesterin/TG-Einheit
+      <select id="unitChol">
+        <option value="mmol" selected>mmol/L</option>
+        <option value="mgdl">mg/dL</option>
+      </select>
+    </label>
+  </div>
+
+  <fieldset>
+    <legend>Person</legend>
+    <div class="grid">
+      <label>Alter (Jahre) <input id="age" type="number" min="18" max="100" step="1" required></label>
+      <label>Geschlecht (wie in den Scores)
+        <select id="sex">
+          <option value="male">männlich</option>
+          <option value="female">weiblich</option>
+        </select>
+      </label>
+      <label>ESC-Region
+        <select id="region">
+          <option value="Moderate" selected>Mäßig (Deutschland, AT, …)</option>
+          <option value="Low">Niedrig (z. B. F, E, CH)</option>
+          <option value="High">Hoch</option>
+          <option value="Very high">Sehr hoch</option>
+        </select>
+      </label>
+      <label>Größe (cm) <input id="height" type="number" min="120" max="230" step="1"></label>
+      <label>Gewicht (kg) <input id="weight" type="number" min="30" max="250" step="0.1"></label>
+      <label>BMI, falls bekannt <input id="bmi" type="number" min="12" max="80" step="0.1"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Klinik</legend>
+    <div class="grid">
+      <label>Systolischer BD (mmHg) <input id="sbp" type="number" min="70" max="250" step="1"></label>
+      <label class="check"><input id="smoker" type="checkbox"> Raucher/in (aktuell)</label>
+      <label class="check"><input id="bptx" type="checkbox"> Blutdruckmedikamente</label>
+      <label class="check"><input id="diabetes" type="checkbox"> Diabetes mellitus</label>
+      <label class="check span2"><input id="ascvd" type="checkbox"> Dokumentierte ASCVD (Herzinfarkt, Stent, Bypass, Schlaganfall/TIA, pAVK)</label>
+      <label class="check"><input id="fh" type="checkbox"> Familiäre Hypercholesterinämie</label>
+      <label class="check span2"><input id="familyPremature" type="checkbox"> Vorzeitige CVD in der Familie (M &lt; 55, F &lt; 60)</label>
+      <label class="check"><input id="albuminuria" type="checkbox"> Albuminurie / Nephropathie</label>
+      <label class="check"><input id="southAsian" type="checkbox"> Südasiatische Herkunft</label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Lipide</legend>
+    <div class="grid">
+      <label>Gesamtcholesterin <input id="tc" type="number" min="0" step="0.01"></label>
+      <label>HDL-C <input id="hdl" type="number" min="0" step="0.01"></label>
+      <label>LDL-C (gemessen, sonst Schätzung) <input id="ldl" type="number" min="0" step="0.01"></label>
+      <label>Triglyzeride <input id="tg" type="number" min="0" step="0.01"></label>
+      <label>ApoB (mg/dL) <input id="apoB" type="number" min="0" step="1"></label>
+      <label>Lp(a) nmol/L <input id="lpaNmol" type="number" min="0" step="1"></label>
+      <label>Lp(a) mg/dL <input id="lpaMgdl" type="number" min="0" step="1"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Weitere Laborwerte</legend>
+    <div class="grid">
+      <label>hs-CRP (mg/L) <input id="hscrp" type="number" min="0" step="0.1"></label>
+      <label>HbA1c (%) <input id="hba1c" type="number" min="3" max="18" step="0.1"></label>
+      <label>Nüchtern-Glukose (mg/dL) <input id="glucose" type="number" min="0" step="1"></label>
+      <label>eGFR (mL/min/1,73 m²) <input id="egfr" type="number" min="1" max="200" step="1"></label>
+      <label>Kreatinin
+        <input id="crea" type="number" min="0" step="0.01">
+      </label>
+      <label>Kreatinin-Einheit
+        <select id="creaUnit">
+          <option value="umol" selected>µmol/L</option>
+          <option value="mgdl">mg/dL</option>
+        </select>
+      </label>
+      <label>UACR (mg/g) <input id="uacr" type="number" min="0" step="1"></label>
+      <label>ALT (U/L) <input id="alt" type="number" min="0" step="1"></label>
+      <label>CK (U/L) <input id="ck" type="number" min="0" step="1"></label>
+      <label>CAC-Score (Agatston) <input id="cac" type="number" min="0" step="1"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Aktuelle Lipidsenker</legend>
+    <div class="grid">
+      <label class="check"><input id="onStatin" type="checkbox"> Statin</label>
+      <label class="check"><input id="onHigh" type="checkbox"> davon hochintensiv</label>
+      <label class="check"><input id="onEzetimibe" type="checkbox"> Ezetimib</label>
+      <label class="check"><input id="onBempedoic" type="checkbox"> Bempedoinsäure</label>
+      <label class="check"><input id="onPcsk9" type="checkbox"> PCSK9 / Inclisiran</label>
+      <label class="check span2"><input id="statinIntolerant" type="checkbox"> Statin-Unverträglichkeit</label>
+    </div>
+  </fieldset>
+
+  <div class="actions">
+    <button type="button" class="ghost" id="example">Beispiel (SCORE2-Mann, 50 J.)</button>
+    <button type="button" class="ghost" id="print">Drucken / PDF</button>
+    <button type="button" class="ghost" id="reset">Formular leeren</button>
+  </div>
+
+  <div class="sticky">
+    <button type="button" class="primary" id="go">Einschätzung berechnen</button>
+  </div>
+
+  <div id="result" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

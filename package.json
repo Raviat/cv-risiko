@@ -1,0 +1,11 @@
+{
+  "name": "cv-risiko",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Statischer Rechner für SCORE2/PREVENT und ESC-Lipidziele. Kein Medizinprodukt.",
+  "scripts": {
+    "test": "node tests/test-engines.mjs && node scripts/check.mjs",
+    "dev": "node scripts/dev.mjs"
+  }
+}
