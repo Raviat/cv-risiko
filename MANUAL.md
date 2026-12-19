@@ -20,7 +20,7 @@ Zuletzt aktualisiert: 2026-12-19
 
 ## Abläufe
 
-1. Werte eintragen (mmol/L Standard). LDL darf leer bleiben, dann Sampson (sonst Friedewald).
+1. Werte eintragen (mmol/L Standard). Systolischer Blutdruck ist optional: ohne ihn entfallen SCORE2 und PREVENT, Klinik und Lipidziele bleiben. LDL darf leer bleiben, dann Sampson (sonst Friedewald).
 2. eGFR direkt oder aus Kreatinin (CKD-EPI 2021, ohne Race).
 3. „Einschätzung berechnen“. Speichert nach `localStorage` Key `cv-risiko-v1`.
 4. „Beispiel“ lädt den SCORE2-Fall: 50 J., Mann, Raucher, 140 mmHg, TC 6.3, HDL 1.4, Region Moderate → 8,1 %.
@@ -44,6 +44,7 @@ Repo öffentlich. GitHub Pages liefert `upload/` unter https://raviat.github.io/
 ## Typische Fehler
 
 - `file://` lädt ES-Module nicht → `npm run dev`
+- Ohne systolischen Blutdruck: keine SCORE2/PREVENT-Zahl, Rest der Einschätzung läuft
 - PREVENT ohne BMI und eGFR/Kreatinin wird übersprungen
 - SCORE2 unter 40 oder über 89: Hinweis statt Zahl
 - Diabetes: SCORE2-Zahl kann angezeigt werden, Stufe kommt aus ESC-Klinik

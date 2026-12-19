@@ -136,7 +136,6 @@ function compute() {
   const p = collect();
   const errors = [];
   if (!p.age) errors.push('Alter fehlt.');
-  if (!p.sbp) errors.push('Systolischer Blutdruck fehlt.');
   if (p.tc == null || p.hdl == null) errors.push('Gesamtcholesterin und HDL werden für SCORE2/PREVENT gebraucht.');
   if (errors.length) {
     box.innerHTML = `<p class="err">${errors.join(' ')}</p>`;
@@ -144,9 +143,12 @@ function compute() {
     return;
   }
 
+  const hasSbp = p.sbp != null;
+  const hasLipids = p.tc != null && p.hdl != null;
+
   let s2 = null;
   const s2ok = score2Applicable(p.age);
-  if (s2ok.ok) {
+  if (s2ok.ok && hasSbp && hasLipids) {
     s2 = score2({
       region: p.region, age: p.age, sex: p.sex, smoker: p.smoker,
       sbp: p.sbp, diabetes: p.diabetes, tc: p.tc, hdl: p.hdl,
@@ -155,7 +157,7 @@ function compute() {
 
   let prev10 = null, prev30 = null, prevModel = null;
   const pok = preventApplicable(p.age);
-  if (pok.ok && p.bmi && p.egfr) {
+  if (pok.ok && hasSbp && hasLipids && p.bmi && p.egfr) {
     const inp = {
       age: p.age, sex: p.sex, sbp: p.sbp, bp_tx: p.bp_tx,
       total_c: p.tc, hdl_c: p.hdl, chol_unit: 'mmol/L',
@@ -187,10 +189,12 @@ function compute() {
     ? `<div class="big">${n1(s2.percent, 1)} %</div><div>${s2.model}, 10 Jahre, Region ${p.region}</div>
        <div class="badge b-${esc.level}">${s2.classification}</div>
        ${p.diabetesFlag ? '<p class="err">SCORE2 ist nicht für Diabetes validiert; die Hochstufung folgt der ESC-Klinik, nicht dem Score allein.</p>' : ''}`
-    : `<p>${s2ok.reason || 'SCORE2 nicht berechnet.'}</p>`;
+    : `<p>${!hasSbp ? 'SCORE2/OP braucht den systolischen Blutdruck. Klinik und Lipidziele laufen trotzdem.' : (!hasLipids ? 'SCORE2/OP braucht Gesamtcholesterin und HDL.' : (s2ok.reason || 'SCORE2 nicht berechnet.'))}</p>`;
 
   let prevHtml = '<p>PREVENT braucht zusätzlich BMI und eGFR (oder Kreatinin).</p>';
-  if (!pok.ok) prevHtml = `<p>${pok.reason}</p>`;
+  if (!hasSbp) prevHtml = '<p>PREVENT braucht den systolischen Blutdruck (plus BMI und eGFR).</p>';
+  else if (!hasLipids) prevHtml = '<p>PREVENT braucht Gesamtcholesterin und HDL (plus BMI und eGFR).</p>';
+  else if (!pok.ok) prevHtml = `<p>${pok.reason}</p>`;
   if (prev10) {
     const band = preventBand(prev10.ascvd);
     prevHtml = `<div class="big">${pct(prev10.ascvd)}</div>

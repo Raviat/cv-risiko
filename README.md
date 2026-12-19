@@ -42,5 +42,6 @@ Oder `upload/index.html` über einen lokalen HTTP-Server öffnen (Module brauche
 
 ## Änderungsprotokoll
 
+- Blutdruck optional: ohne SBP keine SCORE2/PREVENT, Klinik und Lipidziele bleiben.
 - GitHub Pages für `upload/` (öffentlicher Aufruf-Link).
 - `initial` – Erste Version: SCORE2/OP, PREVENT, ESC-Ziele, Arztgespräch-Vorschlag, Referenztests.

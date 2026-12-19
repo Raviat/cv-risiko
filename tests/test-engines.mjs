@@ -133,6 +133,8 @@ eq('CKD-EPI 2021 male 50 Scr 1.0 in 90-100', gfr >= 90 && gfr <= 100, true);
 
 eq('ESC very high ASCVD', classifyEscRisk({ ascvd: true, age: 55, score2Percent: 4 }).level, 'sehr_hoch');
 eq('ESC high CKD 45', classifyEscRisk({ egfr: 45, age: 55, score2Percent: 4 }).level, 'hoch');
+eq('ESC ohne SBP bleibt bei Klinik', classifyEscRisk({ ascvd: true, age: 55 }).level, 'sehr_hoch');
+eq('ESC ohne SBP und ohne Klinik bleibt niedrig', classifyEscRisk({ age: 50 }).level, 'niedrig');
 const t = lipidTargetsEsc('sehr_hoch');
 eq('ESC very-high LDL mmol', t.ldlMmol, 1.4);
 eq('ESC very-high LDL mg/dL', t.ldlMgdl, 55);
