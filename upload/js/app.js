@@ -5,6 +5,7 @@ import {
   lpaNmolFromMgdl, lpaMgdlFromNmol,
 } from './lipids.js';
 import { ckdEpi2021 } from './ckd-epi.js';
+import { isChild, assessChild, CHILD_QUESTIONS, CHILD_LIFESTYLE, CHILD_SOURCES } from './pediatric.js';
 import {
   classifyEscRisk, lipidTargetsEsc, riskEnhancers, medicationPlan, lifestyleTips, preventBand,
 } from './recommend.js';
@@ -21,10 +22,10 @@ const NUM_FIELDS = [
   'hba1c', 'glucose', 'crea', 'egfr', 'uacr', 'alt', 'ck', 'cac',
 ];
 const CHECKS = [
-  'smoker', 'bptx', 'ascvd', 'diabetes', 'fh', 'familyPremature', 'albuminuria', 'southAsian',
+  'smoker', 'bptx', 'ascvd', 'diabetes', 'fh', 'familyPremature', 'parentHighChol', 'parentFhGenetic', 'albuminuria', 'southAsian',
   'onStatin', 'onHigh', 'onEzetimibe', 'onBempedoic', 'onPcsk9', 'statinIntolerant',
 ];
-const FIXED_RANGE = { age: [18, 100], sbp: [70, 260], bmi: [12, 80], egfr: [1, 200], cac: [0, 10000] };
+const FIXED_RANGE = { age: [1, 100], sbp: [70, 260], bmi: [12, 80], egfr: [1, 200], cac: [0, 10000] };
 const DEFAULT_UNIT = {
   tc: 'mmol', hdl: 'mmol', ldl: 'mmol', tg: 'mmol', apoB: 'mgdl', lpa: 'nmol', hscrp: 'mgl',
   hba1c: 'pct', glucose: 'mgdl', crea: 'umol', uacr: 'mgg', alt: 'ul', ck: 'ul', height: 'cm', weight: 'kg',
@@ -250,6 +251,7 @@ function collect() {
     albuminuria: chk('albuminuria'), southAsian: chk('southAsian'), bp_tx: chk('bptx'),
     onStatin: chk('onStatin'), onHighIntensity: chk('onHigh'), onEzetimibe: chk('onEzetimibe'),
     onBempedoic: chk('onBempedoic'), onPcsk9: chk('onPcsk9'), statinIntolerant: chk('statinIntolerant'),
+    parentHighChol: chk('parentHighChol'), parentFhGenetic: chk('parentFhGenetic'),
     region: $('region').value || 'Moderate', tcMg, hdlMg,
   };
 }
@@ -274,6 +276,64 @@ function acc(title, body, count = '') {
   return `<details class="acc"><summary>${title}${count !== '' ? ` <span class="cnt">${count}</span>` : ''}</summary><div class="acc-body">${body}</div></details>`;
 }
 
+const LV = { ok: ['Unauffällig', 'ok'], border: ['Grenzwertig', 'mid'], high: ['Erhöht', 'over'] };
+
+function renderChild(p) {
+  const box = $('result');
+  const a = assessChild({
+    age: p.age, tcMg: p.tcMg, ldlMg: p.ldlMgdl, hdlMg: p.hdlMg,
+    tgMg: p.tg != null ? p.tg * TG_MGDL_PER_MMOL : null,
+    nonHdlMg: p.nonHdlMmol != null ? p.nonHdlMmol * CHOL_MGDL_PER_MMOL : null,
+    apoBMg: p.apoB,
+    lpaHigh: p.lpaNmol != null ? p.lpaNmol >= 105 : null,
+    familyPremature: p.familyPremature, parentHighChol: p.parentHighChol,
+    parentFhGenetic: p.parentFhGenetic, childFhGenetic: p.fh,
+  });
+  const mg = unitOf(raw('ldl') != null ? 'ldl' : 'tc') === 'mgdl';
+  const cu = mg ? 'mg/dL' : 'mmol/L';
+  const show = (x) => (x == null ? '–' : (mg ? n1(x, 0) : n1(x / CHOL_MGDL_PER_MMOL, 2)));
+  const showTg = (x) => (x == null ? '–' : (unitOf('tg') === 'mgdl' ? n1(x, 0) : n1(x / TG_MGDL_PER_MMOL, 2)));
+  const tgU = unitOf('tg') === 'mgdl' ? 'mg/dL' : 'mmol/L';
+  const rowsHtml = a.rows.map((r) => {
+    const isTg = r.key === 'tg'; const isApo = r.key === 'apoB';
+    const f = isTg ? showTg : (isApo ? (x) => n1(x, 0) : show);
+    const u = isTg ? tgU : (isApo ? 'mg/dL' : cu);
+    const [lab, c] = LV[r.level];
+    const ref = r.dir === 'down' ? `&gt; ${f(r.cut[0])}` : `&lt; ${f(r.cut[0])}`;
+    return `<tr><th>${r.label}<small>${u}</small></th><td>${ref}</td><td class="${c}">${f(r.value)}</td><td class="${c}">${lab}</td></tr>`;
+  }).join('');
+  const [olab] = LV[a.overall];
+  const fhCls = a.fh.status === 'clinical' || a.fh.status === 'definite' ? 'over' : '';
+  const notes = [...a.notes];
+  if (p.ldlSource && p.ldlSource !== 'gemessen') notes.push(`LDL-C geschätzt (${p.ldlSource}). Bei Kindern zählt der gemessene Wert.`);
+  const items = (arr) => arr.map((t) => `<div class="item"><h3>${t.title}</h3><p>${t.text}</p></div>`).join('');
+  box.innerHTML = `
+    <section class="card hero">
+      <div class="k">Kinder-Lipide · ${p.age} J.</div>
+      <div class="lvl lvl-${a.overall === 'ok' ? 'niedrig' : a.overall === 'border' ? 'maessig' : 'hoch'}">${olab}</div>
+      <ul class="why"><li>Für Kinder gibt es keinen SCORE2/PREVENT. Bewertet wird nach Referenzbereichen und FH-Kriterien.</li>
+      <li>Keine Medikamentenvorschläge: Lipidsenker bei Kindern entscheidet nur die Fachärztin / der Facharzt.</li></ul>
+    </section>
+    <section class="card">
+      <div class="k">Referenzbereiche (NHLBI 2011)</div>
+      <table class="si"><thead><tr><th></th><th>Soll</th><th>Ist</th><th></th></tr></thead><tbody>${rowsHtml}</tbody></table>
+      ${notes.length ? `<p class="muted">${notes.join(' ')}</p>` : ''}
+    </section>
+    <section class="card">
+      <div class="k">Familiäre Hypercholesterinämie</div>
+      <p class="${fhCls}">${a.fh.text}</p>
+      <div class="k" style="margin-top:10px">Lp(a)</div>
+      <p class="${a.lpa.status === 'high' ? 'over' : ''}">${a.lpa.text}</p>
+    </section>
+    ${acc('Fragen für den Kinderarzt', `<ul class="clean">${CHILD_QUESTIONS.map((q) => `<li>${q}</li>`).join('')}</ul>`, CHILD_QUESTIONS.length)}
+    ${acc('Lebensstil', items(CHILD_LIFESTYLE), CHILD_LIFESTYLE.length)}
+    ${acc('Quellen', `<ul class="clean sources">${CHILD_SOURCES.map((s) => `<li>${s}</li>`).join('')}</ul><p class="muted">Referenzwerte stammen aus US-Daten. Das Labor kann eigene Referenzbereiche angeben, die dann gelten. Stand: Dezember 2026.</p>`)}
+  `;
+  box.hidden = false;
+  save();
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 function compute() {
   const box = $('result');
   const p = collect();
@@ -288,6 +348,8 @@ function compute() {
     $(missing[0][0]).focus();
     return;
   }
+
+  if (isChild(p.age)) { renderChild(p); return; }
 
   const hasSbp = p.sbp != null;
 

@@ -42,6 +42,7 @@ Oder `upload/index.html` über einen lokalen HTTP-Server öffnen (Module brauche
 
 ## Änderungsprotokoll
 
+- Kindermodus (Alter 1–17): Referenzbereiche NHLBI 2011, FH-Kriterien EAS 2026, Lp(a)-Hinweis, Fragen fürs Arztgespräch. Kein SCORE2/PREVENT, keine Medikation. Branch `chris/kindermodus`.
 - Formular minimalistisch: Abschnitte zum Einklappen, Menü ⋯, Ergebnis kompakt mit Einklapp-Blöcken.
 - Einheit pro Feld: antippen = umrechnen, falsche Einheit wird erkannt, Gegenwert unter dem Feld.
 - Ergebnis-Disclaimer entfernt; Rechen-Button färbt sich beim Drücken.

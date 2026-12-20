@@ -165,6 +165,8 @@ button.link { background: none; border: 0; padding: 4px 0; color: var(--accent);
 .si tbody tr:last-child th, .si tbody tr:last-child td { border-bottom: 0; }
 .si .over { color: var(--danger); font-weight: 750; }
 .si .ok { color: var(--ok); font-weight: 750; }
+.si .mid { color: var(--accent2); font-weight: 750; }
+p.over { color: var(--danger); font-weight: 650; }
 
 .item { padding: 10px 0; border-top: 1px solid var(--line); }
 .acc-body > .item:first-child, .acc-body > p + .item { border-top: 0; }
